@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mesada do Mês</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #a2d5f2, #f9f7f7);
+    margin: 0; padding: 20px;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  h1 {
+    color: #004a99;
+    margin-bottom: 4px;
+    font-weight: 700;
+    font-size: 2.2rem;
+    text-align: center;
+  }
+  h2 {
+    color: #666;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-style: italic;
+  }
+
+  .nav {
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  .nav button {
+    padding: 12px 25px;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 25px;
+    border: none;
+    background: linear-gradient(90deg, #56b6f0, #ff6b6b);
+    color: #04121a;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    max-width: 300px;
+  }
+  .nav button:hover {
+    background: linear-gradient(90deg, #3d93d9, #e55454);
+  }
+
+  /* Botões extras reiniciar e excluir */
+  .btn-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: #777;
+    color: #eee;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-weight: 700;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s ease;
+    width: 140px;
+  }
+  .btn-secondary:hover {
+    background: #555;
+  }
+
+  .container {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+    max-width: 800px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background: #ffffffcc;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    border-radius: 20px;
+    padding: 30px 25px;
+    width: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #003366;
+    user-select: none;
+  }
+
+  .card h3 {
+    margin: 0 0 15px 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+    border-bottom: 2px solid #56b6f0;
+    padding-bottom: 6px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .stat {
+    font-size: 1.2rem;
+    margin: 10px 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    border-bottom: 1px solid #a8c8f8;
+    padding-bottom: 8px;
+  }
+  .stat:last-child {
+    border-bottom: none;
+  }
+  .stat-label {
+    color: #004a99;
+  }
+  .stat-value {
+    color: #ff6b6b;
+    font-weight: 700;
+  }
+
+  /* RESPONSIVO */
+  @media (max-width: 700px) {
+    .container {
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      width: 90%;
+      max-width: 400px;
+    }
+    .nav button, .btn-secondary {
+      max-width: 100%;
+      width: 100%;
+    }
+    .btn-group {
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Mesada do Mês</h1>
+<h2>Confira quanto cada um ganhou com as tarefas</h2>
+
+<div class="nav">
+  <button id="btnIrTarefas">Voltar para Tarefas</button>
+</div>
+
+<div class="btn-group">
+  <button id="btnReiniciar" class="btn-secondary" aria-label="Reiniciar mesada, zerar estrelas e valores">Reiniciar Mesada</button>
+  
+</div>
+
+<div class="container" role="main" aria-live="polite" aria-label="Resumo das estrelas e valores da mesada">
+
+  <section class="card" aria-labelledby="luan-title">
+    <h3 id="luan-title">Luan</h3>
+    <div class="stat">
+      <div class="stat-label">Estrelas:</div>
+      <div class="stat-value" id="luan-estrelas">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Valor da mesada:</div>
+      <div class="stat-value">R$ <span id="luan-valor">0,00</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="laura-title">
+    <h3 id="laura-title">Laura</h3>
+    <div class="stat">
+      <div class="stat-label">Estrelas:</div>
+      <div class="stat-value" id="laura-estrelas">0</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Valor da mesada:</div>
+      <div class="stat-value">R$ <span id="laura-valor">0,00</span></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const valorPorEstrela = 0.10;
+
+  // Função para carregar o placar da localStorage
+  function carregarPlacar() {
+    const dados = localStorage.getItem('estrelasPorPessoa');
+    let estrelasPorPessoa = { Luan: 0, Laura: 0 };
+    if (dados) {
+      try {
+        estrelasPorPessoa = JSON.parse(dados);
+      } catch {
+        estrelasPorPessoa = { Luan: 0, Laura: 0 };
+      }
+    }
+
+    document.getElementById('luan-estrelas').textContent = estrelasPorPessoa.Luan || 0;
+    document.getElementById('luan-valor').textContent = ((estrelasPorPessoa.Luan || 0) * valorPorEstrela).toFixed(2);
+    document.getElementById('laura-estrelas').textContent = estrelasPorPessoa.Laura || 0;
+    document.getElementById('laura-valor').textContent = ((estrelasPorPessoa.Laura || 0) * valorPorEstrela).toFixed(2);
+  }
+
+  // Reiniciar mesada (zera estrelas e valores)
+  document.getElementById('btnReiniciar').addEventListener('click', () => {
+    if(confirm('Quer realmente reiniciar a mesada? Isso vai zerar as estrelas e valores.')) {
+      const zero = { Luan: 0, Laura: 0 };
+      localStorage.setItem('estrelasPorPessoa', JSON.stringify(zero));
+      carregarPlacar();
+    }
+  });
+
+  // Botão para voltar para página de tarefas
+  document.getElementById('btnIrTarefas').addEventListener('click', () => {
+    window.location.href = 'index.html';
+  });
+
+  // Carregar dados ao abrir a página
+  carregarPlacar();
+
+</script>
+
+</body>
+</html>
+

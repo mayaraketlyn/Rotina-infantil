@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title> Nossa Rotina - Tarefas</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #a2d5f2, #f9f7f7);
+    margin: 0; padding: 20px;
+    color: #333;
+    text-align: center;
+  }
+  h1 {
+    margin-bottom: 0;
+    color: #0077cc;
+    text-shadow: 1px 1px 2px #aad4ff;
+  }
+  h2 {
+    margin-top: 4px;
+    font-weight: normal;
+    font-size: 18px;
+    color: #555;
+    font-style: italic;
+  }
+  .nav {
+    margin-top: 15px;
+    margin-bottom: 25px;
+  }
+  .nav button {
+    padding: 8px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, #56b6f0, #ff6b6b);
+    color: #04121a;
+    cursor: pointer;
+    margin: 0 5px;
+    user-select:none;
+  }
+  .nav button:hover {
+    background: linear-gradient(90deg, #3d93d9, #e55454);
+  }
+  .tasks {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .task-card {
+    background: #e7f0fa;
+    border-radius: 15px;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
+    width: 200px;
+    padding: 15px;
+    user-select: none;
+    text-align: center;
+  }
+  .task-card img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+  }
+  .task-name {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #004d99;
+  }
+  .responsavel {
+    font-style: italic;
+    color: #444;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .who-select {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    user-select:none;
+  }
+  .buttons {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+  }
+  button.btn-done {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  button.btn-done:hover:not(:disabled) {
+    background-color: #3e8e41;
+  }
+  button.btn-break {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  button.btn-break:hover {
+    background-color: #c0392b;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>
+</head>
+<body>
+
+<h1>Tarefas</h1>
+<h2>A cada tarefa concluida ganhe uma estrela </h2>
+
+<div class="nav">
+  <button id="btnIrMesada">Ver Mesada</button>
+</div>
+
+<div class="tasks" aria-label="Lista de tarefas">
+
+  <div class="task-card" data-task="escovar-dentes">
+    <img src="https://img.icons8.com/color/96/000000/toothbrush.png" alt="Escovar os dentes" />
+    <div class="task-name">Escovar os dentes</div>
+    <select class="who-select" aria-label="Escolher quem vai executar escovar os dentes">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa escovar os dentes">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa escovar os dentes">❌ Desobedecer</button>
+    </div>
+  </div>
+
+
+  <!-- Outras tarefas (mesmo formato) -->
+  <div class="task-card" data-task="arrumar-cama">
+    <img src="N.png" alt="Arrumar a cama" />
+    <div class="task-name">Arrumar a cama</div>
+    <select class="who-select" aria-label="Escolher quem vai executar arrumar a cama">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa arrumar a cama">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa arrumar a cama">❌ Desobedecer</button>
+    </div>
+  </div>
+
+  <div class="task-card" data-task="arrumar-brinquedos">
+    <img src="https://img.icons8.com/color/96/000000/tidy-up.png" alt="Arrumar brinquedos" />
+    <div class="task-name">Arrumar brinquedos</div>
+    <select class="who-select" aria-label="Escolher quem vai executar arrumar os brinquedos">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa arrumar os brinquedos">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa arrumar os brinquedos">❌ Desobedecer</button>
+    </div>
+  </div>
+
+  <div class="task-card" data-task="varrer-chao">
+    <img src="https://img.icons8.com/color/96/000000/broom.png" alt="Varrer o chão" />
+    <div class="task-name">Varrer o chão</div>
+    <select class="who-select" aria-label="Escolher quem vai executar varrer o chão">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa varrer o chão">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa varrer o chão">❌ Desobedecer</button>
+    </div>
+  </div>
+
+  <div class="task-card" data-task="lavar-louca">
+    <img src="https://img.icons8.com/color/96/000000/dishwasher.png" alt="Lavar a louça" />
+    <div class="task-name">Lavar a louça</div>
+    <select class="who-select" aria-label="Escolher quem vai executar lavar a louça">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa lavar a louça">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa lavar a louça">❌ Desobedecer</button>
+    </div>
+  </div>
+
+  <div class="task-card" data-task="guardar-sapatos">
+    <img src="Post para Instagram promoção notebook computador loja de eletrônicos moderno gradiente azul e verde.png" alt="Guardar os sapatos" />
+    <div class="task-name">Guardar os<BR> sapatos</div>
+    <select class="who-select" aria-label="Escolher quem vai executar guardar os sapatos">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa guardar os sapatos">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa guardar os sapatos">❌ Desobedecer</button>
+    </div>
+  </div>
+
+  <div class="task-card" data-task="fazer-licao-casa">
+    <img src="https://img.icons8.com/color/96/000000/homework.png" alt="Fazer a lição de casa" />
+    <div class="task-name">Fazer a lição de casa</div>
+    <select class="who-select" aria-label="Escolher quem vai executar fazer a lição de casa">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa fazer a lição de casa">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa fazer a lição de casa">❌ Desobedecer</button>
+    </div>
+  
+  </div>
+
+  <div class="task-card" data-task="organizar-livros">
+    <img src="livros.png" alt="organizar livros" />
+    <div class="task-name">Guardar <br>Livros</div>
+    <select class="who-select" aria-label="Escolher quem vai executar escovar os dentes">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa escovar os dentes">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa escovar os dentes">❌ Desobedecer</button>
+    </div>
+  </div>
+
+
+
+<div class="task-card" data-task="alimentar-animais">
+    <img src="a.png" alt="alimentar animais" />
+    <div class="task-name">Alimentar <br>Animais</div>
+    <select class="who-select" aria-label="Escolher quem vai executar escovar os dentes">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa escovar os dentes">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa escovar os dentes">❌ Desobedecer</button>
+    </div>
+  </div>
+
+
+<div class="task-card" data-task="obedeci-a-mamãe">
+    <img src="obedeci.png" alt="obedeci" />
+    <div class="task-name">Obedeci a  <br>mamãe</div>
+    <select class="who-select" aria-label="Escolher quem vai executar escovar os dentes">
+      <option value="Luan">Luan</option>
+      <option value="Laura">Laura</option>
+    </select>
+    <div class="responsavel">Responsável: <span class="responsavel-nome">Luan</span></div>
+    <div class="buttons">
+      <button class="btn-done" aria-label="Finalizar tarefa escovar os dentes">✅ Feito</button>
+      <button class="btn-break" aria-label="Desobedecer tarefa escovar os dentes">❌ Desobedecer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Valores globais
+  const valorPorEstrela = 0.10;
+  const estrelasPorPessoa = { Luan: 0, Laura: 0 };
+  const estrelasParaPerder = 5; // 10 estrelas = R$1 de perda
+
+  // Atualiza o nome do responsável na tarefa ao mudar o select
+  document.querySelectorAll('.who-select').forEach(select => {
+    select.addEventListener('change', e => {
+      const card = e.target.closest('.task-card');
+      card.querySelector('.responsavel-nome').textContent = e.target.value;
+    });
+  });
+
+  // Função para salvar no localStorage
+  function salvarEstrelas() {
+    localStorage.setItem('estrelasPorPessoa', JSON.stringify(estrelasPorPessoa));
+  }
+
+  // Função para carregar do localStorage
+  function carregarEstrelas() {
+    const dados = localStorage.getItem('estrelasPorPessoa');
+    if (dados) {
+      const obj = JSON.parse(dados);
+      estrelasPorPessoa.Luan = obj.Luan || 0;
+      estrelasPorPessoa.Laura = obj.Laura || 0;
+    }
+  }
+
+  // Ao clicar em "Feito"
+  document.querySelectorAll('.btn-done').forEach(botao => {
+    botao.addEventListener('click', e => {
+      const card = e.target.closest('.task-card');
+      const responsavel = card.querySelector('.who-select').value;
+      if (!botao.disabled) {
+        estrelasPorPessoa[responsavel]++;
+        salvarEstrelas();
+        alert(`Parabéns, ${responsavel}! Você ganhou 1 estrela ⭐️`);
+        botao.disabled = true;
+        card.querySelector('.btn-break').disabled = true;
+      }
+    });
+  });
+
+  // Ao clicar em "Desobedecer"
+  document.querySelectorAll('.btn-break').forEach(botao => {
+    botao.addEventListener('click', e => {
+      const card = e.target.closest('.task-card');
+      const responsavel = card.querySelector('.who-select').value;
+      if (!botao.disabled) {
+        if (estrelasPorPessoa[responsavel] >= estrelasParaPerder) {
+          estrelasPorPessoa[responsavel] -= estrelasParaPerder;
+        } else {
+          estrelasPorPessoa[responsavel] = 0;
+        }
+        salvarEstrelas();
+        alert(`${responsavel} perdeu R$1,00 em estrelas por desobedecer!`);
+        botao.disabled = true;
+        card.querySelector('.btn-done').disabled = true;
+      }
+    });
+  });
+
+  // Atualiza responsável no texto (no load)
+  document.querySelectorAll('.who-select').forEach(select => {
+    const card = select.closest('.task-card');
+    card.querySelector('.responsavel-nome').textContent = select.value;
+  });
+
+  // Botão para ir para página mesada
+  document.getElementById('btnIrMesada').addEventListener('click', () => {
+    window.location.href = 'mesada.html';
+  });
+
+  // Carregar estrelas do localStorage no load
+  carregarEstrelas();
+</script>
+
+</body>
+</html>
